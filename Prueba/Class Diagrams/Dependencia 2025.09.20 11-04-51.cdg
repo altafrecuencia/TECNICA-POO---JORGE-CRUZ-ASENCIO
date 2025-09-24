@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ClassDiagram name="Dependencia">
+  <ClassDiagramComponents>
+    <Class name="Impresion" package="Modelo" visibility="public" xPosition="238.0" yPosition="94.0">
+      <Fields/>
+      <Constructors/>
+      <Methods>
+        <Method name="mostrarTextArea" returnType="void" visibility="public">
+          <Argument type="JTextArea" name="txa"/>
+          <Argument type="Llamada" name="reg"/>
+        </Method>
+        <Method name="mostrarTabla" returnType="void" visibility="public">
+          <Argument type="DefaultTableModel" name="modelo"/>
+          <Argument type="Llamada" name="reg"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="Llamada" package="Modelo" visibility="public" xPosition="125.0" yPosition="370.0">
+      <Fields>
+        <Field name="tipo" type="String" visibility="private"/>
+        <Field name="min" type="int" visibility="private"/>
+        <Field name="horario" type="String" visibility="private"/>
+        <Field name="conta" type="int" visibility="private" isStatic="true"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public"/>
+      </Constructors>
+      <Methods>
+        <Method name="getTipo" returnType="String" visibility="public"/>
+        <Method name="setTipo" returnType="void" visibility="public">
+          <Argument type="String" name="tipo"/>
+        </Method>
+        <Method name="getMin" returnType="int" visibility="public"/>
+        <Method name="setMin" returnType="void" visibility="public">
+          <Argument type="int" name="min"/>
+        </Method>
+        <Method name="getHorario" returnType="String" visibility="public"/>
+        <Method name="setHorario" returnType="void" visibility="public">
+          <Argument type="String" name="horario"/>
+        </Method>
+        <Method name="getConta" returnType="int" visibility="public" isStatic="true"/>
+        <Method name="setConta" returnType="void" visibility="public" isStatic="true">
+          <Argument type="int" name="conta"/>
+        </Method>
+        <Method name="CostoMinuto" returnType="double" visibility="public"/>
+        <Method name="costLlamada" returnType="double" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="Main" package="Principal" visibility="public" xPosition="790.0" yPosition="78.0">
+      <Fields>
+        <Field name="f1" type="Formulario1" visibility="public" isStatic="true"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="main" returnType="void" visibility="public" isStatic="true">
+          <Argument type="String[]" name="args"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="ProcesoForm1" package="Procesos" visibility="public" xPosition="1132.0" yPosition="94.0">
+      <Fields/>
+      <Constructors/>
+      <Methods>
+        <Method name="limpiarEntradas" returnType="void" visibility="public" isStatic="true">
+          <Argument type="Formulario1" name="f1"/>
+        </Method>
+        <Method name="leerRegistro" returnType="Llamada" visibility="public" isStatic="true">
+          <Argument type="Formulario1" name="f1"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="Formulario1" package="Vista" visibility="public" xPosition="550.0" yPosition="356.0">
+      <Fields>
+        <Field name="modelo" type="DefaultTableModel" visibility="package"/>
+        <Field name="encabezado" type="String" visibility="package"/>
+        <Field name="imp" type="Impresion" visibility="package"/>
+        <Field name="btnRegTexArea" type="javax.swing.JButton" visibility="public"/>
+        <Field name="btnRegistrarTabla" type="javax.swing.JButton" visibility="public"/>
+        <Field name="cbxHorario" type="javax.swing.JComboBox&lt;String&gt;" visibility="public"/>
+        <Field name="cbxTipoLla" type="javax.swing.JComboBox&lt;String&gt;" visibility="public"/>
+        <Field name="jPanel1" type="javax.swing.JPanel" visibility="private"/>
+        <Field name="jScrollPane1" type="javax.swing.JScrollPane" visibility="private"/>
+        <Field name="jScrollPane2" type="javax.swing.JScrollPane" visibility="private"/>
+        <Field name="spnMinutos" type="javax.swing.JSpinner" visibility="public"/>
+        <Field name="tblMostrar" type="javax.swing.JTable" visibility="public"/>
+        <Field name="txaMostrar" type="javax.swing.JTextArea" visibility="public"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public"/>
+      </Constructors>
+      <Methods>
+        <Method name="initComponents" returnType="// &lt;editor-fold defaultstate=&quot;collapsed&quot; desc=&quot;Generated Code&quot;&gt;//GEN-BEGIN:initComponents void" visibility="private"/>
+        <Method name="btnRegTexAreaActionPerformed" returnType="void" visibility="private">
+          <Argument type="java.awt.event.ActionEvent" name="evt"/>
+        </Method>
+        <Method name="btnRegistrarTablaActionPerformed" returnType="void" visibility="private">
+          <Argument type="java.awt.event.ActionEvent" name="evt"/>
+        </Method>
+        <Method name="main" returnType="void" visibility="public" isStatic="true">
+          <Argument type="String" name="args"/>
+        </Method>
+      </Methods>
+    </Class>
+  </ClassDiagramComponents>
+  <ClassDiagramRelations>
+    <UseRelation source="Procesos.ProcesoForm1" target="Vista.Formulario1" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="imp" source="Vista.Formulario1" target="Modelo.Impresion" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="Modelo.Impresion" target="Modelo.Llamada" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="f1" source="Principal.Main" target="Vista.Formulario1" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+  </ClassDiagramRelations>
+</ClassDiagram>
